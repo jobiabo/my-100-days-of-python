@@ -1,4 +1,4 @@
-def register_user(username, password):
+def register_user(username: str, password: str) -> str:
     check_username = username.lower().strip()
     if check_username == "":
         return "Username required"
@@ -7,6 +7,6 @@ def register_user(username, password):
     else:
         return "Registration successful"
 
-username = "          "
+username = 0
 password = "12345678"
 print(register_user(username, password))
