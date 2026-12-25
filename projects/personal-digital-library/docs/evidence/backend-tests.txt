@@ -1,0 +1,3 @@
+PostgreSQL 16.2 (UTF-8), fresh isolated test database, pdl_app role and strict release mode.
+134 passed; 0 skipped. Final rerun after upgrading pytest to 9.2.0 and restricting cover decoding.
+Includes migrations upgrade/downgrade/model parity, restricted audit permission, auth lifecycle and platform integration incl rights, private Range downloads, real engagement, sync/analytics, audit, session revocation.

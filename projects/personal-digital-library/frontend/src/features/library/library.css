@@ -1,0 +1,200 @@
+/* ── Page scaffolding ─────────────────────────────────── */
+.page {
+  display: grid;
+  gap: var(--section-gap);
+  align-content: start;
+}
+.page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.toolbar__group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.toolbar__select {
+  width: auto;
+  min-width: 11rem;
+}
+
+/* ── Document grid / list ─────────────────────────────── */
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: var(--space-4);
+}
+.doc-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc-card,
+.doc-row {
+  transition:
+    box-shadow var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+}
+.doc-card:hover,
+.doc-row:hover {
+  box-shadow: var(--shadow-md), inset 0 1px 0 var(--glass-highlight);
+  transform: translateY(-2px);
+}
+.doc-card.is-selected,
+.doc-row.is-selected {
+  border-color: var(--violet-500);
+  box-shadow:
+    0 0 0 2px var(--violet-500),
+    var(--shadow-md);
+}
+
+.doc-card__button {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  text-align: left;
+}
+.doc-card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.doc-card__meta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.doc-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.doc-row__button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  text-align: left;
+}
+.doc-row__main {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.doc-row__extra {
+  font-size: var(--text-sm);
+  min-width: 5.5rem;
+  text-align: right;
+}
+@media (max-width: 599px) {
+  .doc-row__extra {
+    display: none;
+  }
+}
+
+/* ── Details panel ────────────────────────────────────── */
+.details {
+  display: grid;
+  gap: var(--space-4);
+}
+.details__cover {
+  width: min(180px, 60%);
+  margin: 0 auto;
+}
+.details__title {
+  overflow-wrap: anywhere;
+}
+.details__meta {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.details__meta > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--glass-border-subtle);
+}
+.details__meta dt {
+  color: var(--color-text-muted);
+}
+.details__meta dd {
+  margin: 0;
+  font-weight: var(--weight-medium);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.details__description {
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.details__actions {
+  display: grid;
+  gap: var(--space-2);
+}
+.details__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.details__row > .btn {
+  flex: 1 1 8rem;
+}
+.details__note {
+  font-size: var(--text-xs);
+}
+
+/* ── Settings ─────────────────────────────────────────── */
+.settings-card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+.text-success {
+  color: var(--color-success);
+  font-weight: var(--weight-semibold);
+}
+.text-danger {
+  color: var(--color-danger);
+  font-weight: var(--weight-semibold);
+}

@@ -1,0 +1,4 @@
+# Production extras: WSGI server and the shared (Redis) rate-limit storage.
+-r requirements.txt
+gunicorn>=22
+Flask-Limiter[redis]>=3.8

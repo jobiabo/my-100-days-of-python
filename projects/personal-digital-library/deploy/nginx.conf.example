@@ -1,0 +1,61 @@
+# Example production layout: ONE origin serves the web app and proxies /api to Flask.
+# Same-origin means the session cookie (Milestone A) never crosses sites and CORS stays closed.
+# Adjust server_name, certificate paths and the web root. Not a complete hardened config.
+
+# Define in the nginx http context (do not log query strings, cookies or referrers).
+log_format pdl_privacy '$remote_addr $request_method $uri $status $body_bytes_sent $request_time';
+
+server {
+    listen 80;
+    server_name library.example.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    access_log /var/log/nginx/pdl-access.log pdl_privacy;
+    server_name library.example.com;
+
+    ssl_certificate     /etc/letsencrypt/live/library.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/library.example.com/privkey.pem;
+
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    # Content-Security-Policy for the web app (the API sets its own, stricter one).
+    #  - 'wasm-unsafe-eval' is NOT needed; PDF.js runs with isEvalSupported:false.
+    #  - worker-src/blob: PDF.js worker and cover images.
+    #  - connect-src 'self': the app only talks to its own API. Google sign-in is a redirect
+    #    (no Google scripts on our pages).
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://accounts.google.com" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+
+    root /var/www/pdl/dist;      # output of `npm run build` in frontend/
+    index index.html;
+
+    # Admin uploads are the only large requests (limit enforced again by Flask per route).
+    client_max_body_size 210m;
+
+    # Optional private download acceleration (set PDL_X_ACCEL_BOOKS=1).
+    # Flask authenticates and authorises every request, nginx serves bytes + Range.
+    location /_private_books/ {
+        internal;
+        alias /var/lib/pdl/books/;
+        add_header Cache-Control "private, no-store" always;
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+    location /api/ {
+        proxy_pass http://127.0.0.1:8000;     # gunicorn: gunicorn -w 4 -b 127.0.0.1:8000 wsgi:app
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 180s;
+        proxy_send_timeout 180s;
+    }
+    # With this single proxy in front of Flask set PDL_TRUST_PROXY_HOPS=1.
+
+    # Single-page app: unknown paths serve index.html. The service worker must never be cached long.
+    location = /sw.js { add_header Cache-Control "no-cache"; }
+    location / { try_files $uri $uri/ /index.html; }
+}

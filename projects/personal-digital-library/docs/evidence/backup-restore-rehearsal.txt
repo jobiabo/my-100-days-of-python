@@ -1,0 +1,12 @@
+Local synthetic backup and restore. Both files passed SHA-256 checksum manifest; pg_restore completed into a separate scratch DB.
+users 2 rows match
+books 1 rows match
+categories 1 rows match
+saved_books 1 rows match
+reading_operations 2 rows match
+admin_audit_logs 13 rows match
+daily_activity 1 rows match
+book_engagement 1 rows match
+Restored book SHA-256 and cover verified
+Migration: 0003
+This did not access any live data, production backups or hosting. The real-host/offsite restore remains pending.

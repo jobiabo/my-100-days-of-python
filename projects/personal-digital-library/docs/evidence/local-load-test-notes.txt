@@ -1,0 +1,4 @@
+Local Flask test-client + real PostgreSQL 16.2, synthetic data only, rate limiter disabled in testing mode.
+Attempt 1: 32 worker threads, default pool size 5 + max_overflow 10. Pool timeouts observed; stopped (failed attempt; no completed benchmark).
+Attempt 2: 8 worker threads, 10,001 distinct accounts; see local-load-10001-users.json.
+The scoped local test checks authenticated session and presence requests; it is not 10,001 concurrent browser users or a production network/load certification. Staging k6 script supplied. Pool settings made configurable after initial finding.

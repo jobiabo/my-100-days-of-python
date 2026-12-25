@@ -1,0 +1,13 @@
+{
+  "distinctSyntheticUsers": 10001,
+  "workerConcurrency": 8,
+  "totalRequests": 20002,
+  "failedUserJourneys": 0,
+  "elapsedSeconds": 68.18,
+  "requestsPerSecond": 293.37,
+  "journeyLatencyMs": {
+    "p50": 52.99,
+    "p95": 74.37,
+    "p99": 87.76
+  }
+}

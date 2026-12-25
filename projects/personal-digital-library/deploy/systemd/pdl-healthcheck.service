@@ -1,0 +1,9 @@
+[Unit]
+Description=PDL HTTPS readiness probe
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/pdl/monitor.env
+ExecStart=/opt/pdl/scripts/healthcheck.sh
+NoNewPrivileges=true
+PrivateTmp=true

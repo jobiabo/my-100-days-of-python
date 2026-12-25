@@ -1,0 +1,109 @@
+/*
+ * PDL design tokens (UI spec §11). Every colour, blur, radius, space, type size and motion value
+ * lives here and nowhere else. Hex values and the typeface are PROVISIONAL (UI spec §14) until
+ * the owner finalises them; changing them here restyles the entire app.
+ * A dark theme can later override these variables under [data-theme='dark'].
+ */
+:root {
+  /* ── Palette ─────────────────────────────────────────── */
+  --lavender-50: #f7f4ff;
+  --lavender-100: #ede8fc;
+  --lavender-200: #ddd4f8;
+  --lavender-300: #c6b9f4;
+  --violet-400: #9a82fb;
+  --violet-500: #7c5cfc;
+  --violet-600: #6d4ae0;
+  --violet-700: #5a3bc4;
+  --blue-300: #b5ceff;
+  --blue-400: #8fb4ff;
+  --blue-500: #608cfa;
+  --ink-900: #1d1840;
+  --ink-700: #38325f;
+  --ink-600: #504b76;
+
+  /* ── Semantic colours ────────────────────────────────── */
+  --color-text: var(--ink-900);
+  --color-text-muted: var(--ink-600);
+  --color-primary: var(--violet-600);
+  --color-primary-hover: var(--violet-700);
+  --color-on-primary: #ffffff;
+  --color-accent: var(--blue-500);
+  --color-danger: #b3261e;
+  --color-danger-bg: rgb(179 38 30 / 0.1);
+  --color-success: #17693f;
+  --color-success-bg: rgb(23 105 63 / 0.1);
+  --color-warning: #7a4f00;
+  --color-warning-bg: rgb(122 79 0 / 0.11);
+  --color-focus: #2f5fd0;
+
+  /* ── Page background (soft ambient gradients) ───────── */
+  --bg-base: var(--lavender-100);
+  --bg-gradient:
+    radial-gradient(60rem 40rem at 8% -10%, rgb(154 130 251 / 0.55), transparent 60%),
+    radial-gradient(50rem 38rem at 100% 0%, rgb(143 180 255 / 0.55), transparent 60%),
+    radial-gradient(46rem 36rem at 70% 110%, rgb(198 185 244 / 0.7), transparent 60%),
+    linear-gradient(160deg, #f1ecff 0%, #e4dcfa 45%, #dbe5fd 100%);
+  --noise-opacity: 0.07;
+
+  /* ── Glass ───────────────────────────────────────────── */
+  --glass-bg: rgb(255 255 255 / 0.68);
+  --glass-bg-strong: rgb(255 255 255 / 0.82);
+  --glass-bg-flat: rgb(255 255 255 / 0.62);
+  --glass-bg-fallback: rgb(250 248 255 / 0.96);
+  --glass-border: rgb(255 255 255 / 0.7);
+  --glass-border-subtle: rgb(124 92 252 / 0.14);
+  --glass-highlight: rgb(255 255 255 / 0.85);
+  --glass-blur: 18px;
+  --glass-saturate: 150%;
+
+  --shadow-sm: 0 1px 2px rgb(60 40 140 / 0.08), 0 2px 6px rgb(60 40 140 / 0.06);
+  --shadow-md: 0 4px 16px rgb(60 40 140 / 0.1), 0 1px 3px rgb(60 40 140 / 0.08);
+  --shadow-lg: 0 18px 48px rgb(60 40 140 / 0.2), 0 4px 12px rgb(60 40 140 / 0.1);
+
+  /* ── Typography (system stack: no network font loads, works offline) ── */
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.125rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+
+  /* ── Spacing (4px base) ──────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --page-margin: clamp(1rem, 2.2vw, 2rem);
+  --section-gap: var(--space-6);
+
+  /* ── Shape ───────────────────────────────────────────── */
+  --radius-sm: 8px;
+  --radius-input: 12px;
+  --radius-button: 12px;
+  --radius-card: 18px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;
+
+  /* ── Layout ──────────────────────────────────────────── */
+  --sidebar-width: 248px;
+  --sidebar-rail-width: 84px;
+  --details-width: 344px;
+  --touch-target: 44px;
+
+  /* ── Motion ──────────────────────────────────────────── */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}

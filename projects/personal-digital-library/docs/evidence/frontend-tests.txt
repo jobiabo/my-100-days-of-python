@@ -1,0 +1,6 @@
+Node.js 24.24.0, npm 11.21.3.
+npm run typecheck: PASS
+npm run lint: PASS (no lint errors or warnings)
+npm test: 20 test files, 142 passed, 0 failed
+npm run build: PASS, service worker generated; 203 precache entries (~4328.64 KiB).
+Component tests include admin protection, zero/empty charts, cached saved and offline states. Service tests include verified download, reopen, Range pause/resume, corrupt update protection, annotation preservation, private local file isolation, queue retry and cursor conflict handling.

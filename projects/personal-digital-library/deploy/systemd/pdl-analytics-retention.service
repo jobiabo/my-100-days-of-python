@@ -1,0 +1,12 @@
+[Unit]
+Description=Aggregate expired PDL analytics
+
+[Service]
+Type=oneshot
+User=pdl
+Group=pdl
+WorkingDirectory=/opt/pdl/backend
+EnvironmentFile=/etc/pdl/api.env
+ExecStart=/opt/pdl/backend/.venv/bin/flask --app wsgi pdl rollup-activity
+NoNewPrivileges=true
+PrivateTmp=true

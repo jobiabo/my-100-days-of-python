@@ -1,0 +1,14 @@
+[Unit]
+Description=PDL database and private book backup
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=pdl-backup
+Group=pdl-backup
+EnvironmentFile=/etc/pdl/backup.env
+ExecStart=/opt/pdl/scripts/db/backup.sh
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077
